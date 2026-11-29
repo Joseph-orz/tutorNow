@@ -28,4 +28,4 @@ ENV PORT=8080
 EXPOSE 8080
 
 # Opciones de JVM razonables para contenedores pequeños (512 MB en Render free)
-ENTRYPOINT ["sh", "-c", "java -XX:MaxRAMPercentage=75.0 -XX:+UseSerialGC -jar app.jar --server.port=${PORT}"]
+ENTRYPOINT ["sh", "-c", "java -XX:MaxRAMPercentage=50.0 -XX:InitialRAMPercentage=25.0 -XX:MaxMetaspaceSize=128m -XX:ReservedCodeCacheSize=64m -XX:MaxDirectMemorySize=32m -Xss512k -XX:ActiveProcessorCount=2 -XX:+UseSerialGC -jar app.jar --server.port=${PORT}"]
