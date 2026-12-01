@@ -2,10 +2,12 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { FileWarning, Flag, FolderX, Users } from 'lucide-react';
+import { BookOpen, FileWarning, Flag, FolderX, GraduationCap, Users } from 'lucide-react';
 
 const TABS = [
   { href: '/admin/users', label: 'Usuarios', icon: Users },
+  { href: '/admin/materias', label: 'Materias', icon: BookOpen },
+  { href: '/admin/carreras', label: 'Carreras', icon: GraduationCap },
   { href: '/admin/publications', label: 'Publicaciones', icon: FolderX },
   { href: '/admin/reviews', label: 'Reseñas', icon: FileWarning },
   { href: '/admin/reports', label: 'Reportes', icon: Flag },

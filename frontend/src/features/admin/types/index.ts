@@ -98,6 +98,13 @@ export interface AdminReportDetail extends AdminReport {
   target: AdminReportTarget | null;
 }
 
+export interface AdminCatalogItem {
+  id: number;
+  nombre: string;
+  activa: boolean;
+  createdAt: string;
+}
+
 export interface AdminUsersFilters {
   rol?: string;
   activo?: string;
@@ -124,6 +131,12 @@ export interface AdminReviewsFilters {
 export interface AdminReportsFilters {
   estado?: string;
   tipo?: string;
+  page?: number;
+  size?: number;
+}
+
+export interface AdminCatalogFilters {
+  q?: string;
   page?: number;
   size?: number;
 }

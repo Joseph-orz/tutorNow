@@ -1,6 +1,7 @@
 package co.edu.epi.tutornow.tutors.service;
 
 import co.edu.epi.tutornow.common.exception.ConflictException;
+import co.edu.epi.tutornow.common.exception.ForbiddenException;
 import co.edu.epi.tutornow.common.exception.ResourceNotFoundException;
 import co.edu.epi.tutornow.tutors.dto.TutorSlotRequest;
 import co.edu.epi.tutornow.tutors.dto.TutorSlotResponse;
@@ -121,8 +122,12 @@ public class TutorSlotService {
     }
 
     private Tutor findTutorOrThrow(String correo) {
-        return tutorRepository.findByUsuario_CorreoElectronico(correo.toLowerCase().trim())
+        Tutor tutor = tutorRepository.findByUsuario_CorreoElectronico(correo.toLowerCase().trim())
                 .orElseThrow(() -> new ResourceNotFoundException("No tienes un perfil de tutor"));
+        if (!tutor.isActiveTutor()) {
+            throw new ForbiddenException("No tienes un perfil de tutor activo");
+        }
+        return tutor;
     }
 
     private TutorSlotResponse toResponse(TutorSlot slot) {

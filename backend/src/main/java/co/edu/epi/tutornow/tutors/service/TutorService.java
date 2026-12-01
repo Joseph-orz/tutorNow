@@ -4,6 +4,7 @@ import co.edu.epi.tutornow.catalog.dto.CatalogItemResponse;
 import co.edu.epi.tutornow.catalog.model.Materia;
 import co.edu.epi.tutornow.catalog.repository.MateriaRepository;
 import co.edu.epi.tutornow.common.exception.ConflictException;
+import co.edu.epi.tutornow.common.exception.ForbiddenException;
 import co.edu.epi.tutornow.common.exception.ResourceNotFoundException;
 import co.edu.epi.tutornow.tutors.dto.TutorProfileRequest;
 import co.edu.epi.tutornow.tutors.dto.TutorProfileResponse;
@@ -71,13 +72,14 @@ public class TutorService {
     @Transactional(readOnly = true)
     public TutorProfileResponse getTutorProfile(Long tutorId) {
         Tutor tutor = tutorRepository.findById(tutorId)
+                .filter(Tutor::isActiveTutor)
                 .orElseThrow(() -> new ResourceNotFoundException("Tutor no encontrado"));
         return toProfileResponse(tutor);
     }
 
     @Transactional(readOnly = true)
     public List<TutorSummaryResponse> listTutors() {
-        return tutorRepository.findAll().stream()
+        return tutorRepository.findByUsuario_RolAndUsuario_ActivoTrue(Rol.TUTOR).stream()
                 .sorted((a, b) -> String.CASE_INSENSITIVE_ORDER.compare(
                         nombreDe(a), nombreDe(b)))
                 .map(t -> TutorSummaryResponse.builder()
@@ -107,8 +109,12 @@ public class TutorService {
     }
 
     private Tutor findTutorOrThrow(String correo) {
-        return tutorRepository.findByUsuario_CorreoElectronico(correo.toLowerCase().trim())
+        Tutor tutor = tutorRepository.findByUsuario_CorreoElectronico(correo.toLowerCase().trim())
                 .orElseThrow(() -> new ResourceNotFoundException("No tienes un perfil de tutor"));
+        if (!tutor.isActiveTutor()) {
+            throw new ForbiddenException("No tienes un perfil de tutor activo");
+        }
+        return tutor;
     }
 
     private Set<Materia> resolveMaterias(List<Long> materiaIds) {

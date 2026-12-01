@@ -109,4 +109,29 @@ describe('AdminUsersPage', () => {
     expect(await screen.findByText('Tutor Revocado')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /restaurar tutor/i })).toBeInTheDocument();
   });
+
+  it('marca con el badge "Tutor revocado" a quien conserva perfil de tutor sin rol TUTOR', async () => {
+    listAdminUsersMock.mockResolvedValue({
+      data: [tutorRevocado],
+      pagination: { page: 0, size: 10, totalElements: 1, totalPages: 1 },
+    });
+
+    render(<AdminUsersPage />);
+
+    expect(await screen.findByText('Tutor Revocado')).toBeInTheDocument();
+    expect(screen.getByText('Tutor revocado')).toBeInTheDocument();
+  });
+
+  it('no marca el badge de tutor revocado a un estudiante sin perfil de tutor ni a un tutor vigente', async () => {
+    listAdminUsersMock.mockResolvedValue({
+      data: [estudianteSinPerfil, tutor],
+      pagination: { page: 0, size: 10, totalElements: 2, totalPages: 1 },
+    });
+
+    render(<AdminUsersPage />);
+
+    expect(await screen.findByText('Estudiante Demo')).toBeInTheDocument();
+    expect(screen.getByText('Tutor Demo')).toBeInTheDocument();
+    expect(screen.queryByText('Tutor revocado')).not.toBeInTheDocument();
+  });
 });

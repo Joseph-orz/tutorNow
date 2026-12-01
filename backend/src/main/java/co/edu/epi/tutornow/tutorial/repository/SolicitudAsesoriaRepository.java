@@ -188,4 +188,6 @@ public interface SolicitudAsesoriaRepository extends JpaRepository<SolicitudAses
             @Param("moderacion") EstadoModeracion moderacion,
             @Param("q") String q,
             Pageable pageable);
+
+    long countByMateria_Id(Long materiaId);
 }

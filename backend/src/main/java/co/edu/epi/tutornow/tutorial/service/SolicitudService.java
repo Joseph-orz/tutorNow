@@ -104,6 +104,9 @@ public class SolicitudService {
         if (tutores.size() != ids.size()) {
             throw new ConflictException("Uno de los tutores seleccionados no existe");
         }
+        if (tutores.stream().anyMatch(t -> !t.isActiveTutor())) {
+            throw new ConflictException("Uno de los tutores seleccionados no esta disponible");
+        }
         return tutores;
     }
 
