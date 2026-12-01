@@ -172,6 +172,9 @@ function UserCard({ user, actionInProgress, onAction }: UserCardProps) {
         <div className="flex flex-wrap items-center gap-2">
           <h2 className="text-base font-semibold text-text-main">{user.fullName}</h2>
           <StatusBadge label={user.role} tone={TONE_BY_ROL[user.role]} />
+          {user.role === 'ESTUDIANTE' && user.hasTutorProfile && (
+            <StatusBadge label="Tutor revocado" tone="warning" />
+          )}
           {!user.active && <StatusBadge label="Desactivado" tone="warning" />}
           {!user.verified && <StatusBadge label="Sin verificar" tone="warning" />}
         </div>
