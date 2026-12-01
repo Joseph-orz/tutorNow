@@ -20,4 +20,6 @@ public interface TutorRepository extends JpaRepository<Tutor, Long> {
     List<Tutor> findByUsuario_IdIn(List<Long> usuarioIds);
 
     boolean existsByUsuario_CorreoElectronico(String correoElectronico);
+
+    long countByMaterias_Id(Long materiaId);
 }

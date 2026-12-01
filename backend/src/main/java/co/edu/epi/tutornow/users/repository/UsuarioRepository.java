@@ -24,6 +24,8 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
 
     boolean existsByCorreoElectronico(String correoElectronico);
 
+    long countByCarrera_Id(Long carreraId);
+
     @Query("""
             SELECT u FROM Usuario u
             WHERE (:rol IS NULL OR u.rol = :rol)
