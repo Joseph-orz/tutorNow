@@ -50,11 +50,11 @@ Cita del usuario (L2): "creo que debemos agregarle un campo a la lista de tuutor
 
 ## Tasks
 
-- T1 — Backend S7: bloqueo de autogestión de perfil/slots por rol. (inline) — commit `c1`
-- T2 — Backend S4/S5/S6: filtrado de tutores activos en lista, perfil y audiencia. (inline) — commit `c2`
-- T3 — Frontend S8: badge `Tutor revocado` en `/admin/users`. (inline) — commit `c3`
-- T4 — Backend S1/S2/S3: `AdminCatalogController` + `AdminCatalogService` + DTOs + repos + tests. (inline) — commit `c4`
-- T5 — Frontend S1/S2: páginas `/admin/materias` y `/admin/carreras`, API, tipos, subnav y tests. (inline) — commit `c5`
+- [x] T1 — Backend S7: bloqueo de autogestión de perfil/slots por rol. (inline) — commit `74f1f2a`
+- [x] T2 — Backend S4/S5/S6: filtrado de tutores activos en lista, perfil y audiencia. (inline) — commit `74f1f2a`
+- [x] T3 — Frontend S8: badge `Tutor revocado` en `/admin/users`. (inline) — commit `c9414ac`
+- [x] T4 — Backend S1/S2/S3: `AdminCatalogController` + `AdminCatalogService` + DTOs + repos + tests. (inline) — commit `e467654`
+- [x] T5 — Frontend S1/S2: páginas `/admin/materias` y `/admin/carreras`, API, tipos, subnav y tests. (inline) — commit `1a24877`
 
 ## Log
 
@@ -65,3 +65,8 @@ Cita del usuario (L2): "creo que debemos agregarle un campo a la lista de tuutor
 - L4 (usuario, aprobación): "hazlo"
 - Evidencia de auditoría: `TutorService.listTutors()` usaba `tutorRepository.findAll()` sin filtro; `getTutorProfile` sin validar rol; `SolicitudService.resolverTutoresAudiencia` solo validaba existencia; `TutorSlotService.findTutorOrThrow` y `TutorService.findTutorOrThrow` no validaban rol. `T2VerifierProbeTest:270` fija el contrato `{id,nombre,materias}` del endpoint público, por eso el estado del tutor va solo al panel admin.
 - Decisión L4: se aplica el bloqueo completo (lista, perfil, audiencia y edición de perfil/slots) y el estado del tutor se muestra como badge en `/admin/users`.
+- Evidencia RED/GREEN tutor (T1/T2/T3): `TutorDemotionIntegrationTest` falló 5 de 6 casos antes del cambio (lista con 13L = tutor desactivado, perfil 200, audiencia 201, perfil propio 403 esperado pero 200) y quedó verde después; `AdminUsersPage` 7/7 y suite backend completa en 0 fallos.
+- Evidencia RED/GREEN catálogos backend (T4): `AdminCatalogIntegrationTest` 9/9 fallando antes de existir el controlador, 9/9 verde después; suite backend completa `mvn test` en 0 fallos.
+- Evidencia frontend (T5): `CatalogManager.test.tsx` 7/7 (lista, crear, editar, alternar `activa`, confirmación de borrado, mensaje 409 del servidor, plural de carreras); suite frontend completa `npx vitest run` 35 archivos / 215 tests en verde; `tsc --noEmit` solo reporta los 2 archivos de test de chat preexistentes que dependen de los globals de Vitest, sin errores en archivos nuevos.
+- Hallazgo durante T1: una cuenta desactivada nunca llega a los servicios porque `UsuarioDetailsService` la marca `accountLocked` y la respuesta es `401`, así que la validación `activo` en `isActiveTutor()` es defensa en profundidad; el test lo fija explícitamente.
+- Cobertura de borrado de catálogos: las referencias que bloquean el borrado físico son `tutores_materias.materia_id`, `solicitudes_asesoria.materia_id` y `usuarios.carrera_id`; se comprueban con `countByMaterias_Id`, `countByMateria_Id` y `countByCarrera_Id` antes de eliminar.

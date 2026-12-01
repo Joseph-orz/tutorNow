@@ -1,5 +1,7 @@
 import { httpClient } from '@/lib/httpClient';
 import type {
+  AdminCatalogFilters,
+  AdminCatalogItem,
   AdminPublication,
   AdminReport,
   AdminReportDetail,
@@ -47,6 +49,42 @@ export function activateUser(userId: number): Promise<AdminUser> {
 
 export function promoteAdmin(userId: number): Promise<AdminUser> {
   return httpClient.put<AdminUser>(`/admin/users/${userId}/promote-admin`, undefined, { auth: true });
+}
+
+export type CatalogKind = 'materias' | 'carreras';
+
+export interface CatalogItemPayload {
+  nombre: string;
+  activa?: boolean;
+}
+
+export function listAdminCatalog(
+  kind: CatalogKind,
+  filters: AdminCatalogFilters = {},
+): Promise<PageResponse<AdminCatalogItem>> {
+  return httpClient.get<PageResponse<AdminCatalogItem>>(
+    `/admin/catalogs/${kind}${buildQuery(filters)}`,
+    { auth: true },
+  );
+}
+
+export function createCatalogItem(
+  kind: CatalogKind,
+  data: CatalogItemPayload,
+): Promise<AdminCatalogItem> {
+  return httpClient.post<AdminCatalogItem>(`/admin/catalogs/${kind}`, data, { auth: true });
+}
+
+export function updateCatalogItem(
+  kind: CatalogKind,
+  id: number,
+  data: CatalogItemPayload,
+): Promise<AdminCatalogItem> {
+  return httpClient.put<AdminCatalogItem>(`/admin/catalogs/${kind}/${id}`, data, { auth: true });
+}
+
+export function deleteCatalogItem(kind: CatalogKind, id: number): Promise<void> {
+  return httpClient.delete<void>(`/admin/catalogs/${kind}/${id}`, { auth: true });
 }
 
 export function listAdminPublications(
