@@ -224,10 +224,10 @@ class SolicitudServiceTest {
                         return s;
                     });
             Tutor tutorA = Tutor.builder().id(5L)
-                    .usuario(Usuario.builder().id(20L).rol(Rol.TUTOR).build())
+                    .usuario(Usuario.builder().id(20L).rol(Rol.TUTOR).activo(true).build())
                     .materias(Set.of()).build();
             Tutor tutorB = Tutor.builder().id(6L)
-                    .usuario(Usuario.builder().id(21L).rol(Rol.TUTOR).build())
+                    .usuario(Usuario.builder().id(21L).rol(Rol.TUTOR).activo(true).build())
                     .materias(Set.of()).build();
             when(tutorRepository.findAllById(List.of(5L, 6L))).thenReturn(List.of(tutorA, tutorB));
             CreateTutoringRequest request = CreateTutoringRequest.builder()

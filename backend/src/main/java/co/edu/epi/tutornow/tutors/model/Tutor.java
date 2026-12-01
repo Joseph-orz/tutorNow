@@ -1,6 +1,7 @@
 package co.edu.epi.tutornow.tutors.model;
 
 import co.edu.epi.tutornow.catalog.model.Materia;
+import co.edu.epi.tutornow.users.model.Rol;
 import co.edu.epi.tutornow.users.model.Usuario;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -57,6 +58,15 @@ public class Tutor {
 
     @Column(name = "updated_at", nullable = false)
     private OffsetDateTime updatedAt;
+
+    /**
+     * Un perfil de tutor solo es visible y operable mientras el usuario conserve el rol
+     * TUTOR y la cuenta este activa. Un administrador puede destituir a un tutor
+     * (rol vuelto a ESTUDIANTE) o desactivar su cuenta sin borrar la fila de tutores.
+     */
+    public boolean isActiveTutor() {
+        return usuario != null && usuario.getRol() == Rol.TUTOR && usuario.isActivo();
+    }
 
     @PrePersist
     void onCreate() {
