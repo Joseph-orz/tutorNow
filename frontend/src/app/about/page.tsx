@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { BookOpenCheck, GraduationCap, Mail, MessageSquare, Users } from "lucide-react";
+import {
+  BookOpenCheck,
+  GraduationCap,
+  Mail,
+  MessageSquare,
+  Users,
+} from "lucide-react";
 import { BackButton } from "@/components/ui/BackButton";
 
 export const metadata: Metadata = {
@@ -51,11 +57,13 @@ export default function AboutPage() {
             className="h-20 w-20 rounded-2xl object-cover shadow-lg md:h-24 md:w-24"
             priority
           />
-          <h1 className="text-3xl font-bold tracking-tight md:text-5xl">Acerca de tutorNow</h1>
+          <h1 className="text-3xl font-bold tracking-tight md:text-5xl">
+            Acerca de tutorNow
+          </h1>
           <p className="max-w-2xl text-base text-white/85 md:text-lg">
-            Plataforma colaborativa de asesorias academicas entre pares del Politecnico Colombiano
-            Jaime Isaza Cadavid. Conectamos estudiantes que necesitan apoyo con tutores pares que
-            pueden ayudarlos.
+            Plataforma colaborativa de asesorias academicas entre pares del
+            Politecnico Colombiano Jaime Isaza Cadavid. Conectamos estudiantes
+            que necesitan apoyo con tutores pares que pueden ayudarlos.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <Link
@@ -77,12 +85,16 @@ export default function AboutPage() {
       {/* Que es */}
       <section className="px-4 py-12 md:py-16">
         <div className="mx-auto w-full max-w-4xl">
-          <h2 className="mb-4 text-2xl font-semibold text-text-main md:text-3xl">Que es tutorNow</h2>
+          <h2 className="mb-4 text-2xl font-semibold text-text-main md:text-3xl">
+            Que es tutorNow
+          </h2>
           <p className="text-base leading-relaxed text-text-muted md:text-lg">
-            tutorNow es una plataforma web que facilita el encuentro entre estudiantes que necesitan
-            apoyo academico y tutores pares dispuestos a ayudar. Los estudiantes publican solicitudes
-            estructuradas y los tutores se postulan con propuestas comparables. El estudiante selecciona
-            manualmente la mejor propuesta y ambos coordinan la asesoria mediante un chat interno.
+            tutorNow es una plataforma web que facilita el encuentro entre
+            estudiantes que necesitan apoyo academico y tutores pares dispuestos
+            a ayudar. Los estudiantes publican solicitudes estructuradas y los
+            tutores se postulan con propuestas comparables. El estudiante
+            selecciona manualmente la mejor propuesta y ambos coordinan la
+            asesoria mediante un chat interno.
           </p>
         </div>
       </section>
@@ -90,7 +102,9 @@ export default function AboutPage() {
       {/* Como funciona */}
       <section className="bg-bg-surface px-4 py-12 md:py-16">
         <div className="mx-auto w-full max-w-4xl">
-          <h2 className="mb-8 text-2xl font-semibold text-text-main md:text-3xl">Como funciona</h2>
+          <h2 className="mb-8 text-2xl font-semibold text-text-main md:text-3xl">
+            Como funciona
+          </h2>
           <div className="grid gap-6 md:grid-cols-3">
             {pasos.map((paso) => (
               <article
@@ -100,8 +114,12 @@ export default function AboutPage() {
                 <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-poli/10 text-brand-poli">
                   <paso.icon className="h-5 w-5" aria-hidden="true" />
                 </span>
-                <h3 className="text-lg font-semibold text-text-main">{paso.titulo}</h3>
-                <p className="text-sm leading-relaxed text-text-muted">{paso.descripcion}</p>
+                <h3 className="text-lg font-semibold text-text-main">
+                  {paso.titulo}
+                </h3>
+                <p className="text-sm leading-relaxed text-text-muted">
+                  {paso.descripcion}
+                </p>
               </article>
             ))}
           </div>
@@ -111,9 +129,12 @@ export default function AboutPage() {
       {/* Stack */}
       <section className="px-4 py-12 md:py-16">
         <div className="mx-auto w-full max-w-4xl">
-          <h2 className="mb-4 text-2xl font-semibold text-text-main md:text-3xl">Tecnologia</h2>
+          <h2 className="mb-4 text-2xl font-semibold text-text-main md:text-3xl">
+            Tecnologia
+          </h2>
           <p className="mb-6 text-base text-text-muted">
-            Construido con un stack moderno para ofrecer una experiencia rapida y confiable.
+            Construido con un stack moderno para ofrecer una experiencia rapida
+            y confiable.
           </p>
           <ul className="grid gap-3 sm:grid-cols-2">
             <li className="rounded-xl border border-border-color bg-bg-surface px-4 py-3 text-sm text-text-main">
@@ -141,10 +162,15 @@ export default function AboutPage() {
                 <Users className="h-6 w-6 text-brand-poli" aria-hidden="true" />
                 Equipo
               </h2>
+              <ul className="mb-3 list-disc space-y-1 pl-5 text-base text-text-muted">
+                <li>Mateo Posada Montoya</li>
+                <li>Joseph Felipe Rojas Barajas</li>
+                <li>Carlos Andrés Calderón Vidal</li>
+                <li>Joseph Orlando Rincón Zapata</li>
+              </ul>
               <p className="text-base leading-relaxed text-text-muted">
-                tutorNow es desarrollado por estudiantes del Politecnico Colombiano Jaime Isaza
-                Cadavid como proyecto integrador. El equipo de desarrollo trabaja de forma
-                colaborativa para mejorar la experiencia academica de la comunidad universitaria.
+                Estudiantes de Ingenieria Informatica del Politecnico Colombiano
+                Jaime Isaza Cadavid.
               </p>
             </div>
             <div>
@@ -153,8 +179,8 @@ export default function AboutPage() {
                 Contacto
               </h2>
               <p className="mb-3 text-base leading-relaxed text-text-muted">
-                Para consultas, sugerencias o reportes, comunicate con el equipo a traves del correo
-                institucional.
+                Para consultas, sugerencias o reportes, comunicate con el equipo
+                a traves del correo institucional.
               </p>
               <a
                 href="mailto:contacto@elpoli.edu.co"
@@ -173,7 +199,8 @@ export default function AboutPage() {
         <div className="mx-auto w-full max-w-4xl rounded-2xl border border-border-color bg-gradient-to-br from-[var(--hero-from)] to-[var(--hero-to)] p-8 text-center text-white shadow-sm">
           <h2 className="mb-3 text-2xl font-semibold">Listo para empezar?</h2>
           <p className="mb-6 text-white/85">
-            Crea tu cuenta con tu correo institucional y comienza a usar tutorNow.
+            Crea tu cuenta con tu correo institucional y comienza a usar
+            tutorNow.
           </p>
           <Link
             href="/register"
